@@ -1,0 +1,61 @@
+{% extends 'tracker/base.html' %}
+{% block title %}Teachers{% endblock %}
+{% block page_title %}Manage Teachers{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h6 class="fw-semibold mb-0">Teachers</h6>
+    <a href="{% url 'teacher_add' %}" class="btn btn-sm btn-primary"><i class="bi bi-plus me-1"></i>Add Teacher</a>
+</div>
+<div class="card mb-3">
+    <div class="card-body py-2">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-sm-8">
+                <input type="text" name="search" class="form-control form-control-sm" placeholder="Search by name or username..." value="{{ search }}">
+            </div>
+            <div class="col-sm-4">
+                <button class="btn btn-sm btn-outline-secondary w-100" type="submit">Search</button>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-sm table-hover mb-0">
+            <thead class="table-light">
+                <tr><th>#</th><th>Username</th><th>Full Name</th><th>Email</th><th>Subject</th><th>Phone</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+            {% for t in page_obj %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ t.username }}</td>
+                <td>{{ t.get_full_name|default:"-" }}</td>
+                <td>{{ t.email|default:"-" }}</td>
+                <td>{{ t.teacher_profile.subject|default:"-" }}</td>
+                <td>{{ t.teacher_profile.phone|default:"-" }}</td>
+                <td>
+                    <a href="{% url 'teacher_edit' t.pk %}" class="btn btn-xs btn-sm btn-outline-secondary py-0 px-1">Edit</a>
+                    <a href="{% url 'teacher_delete' t.pk %}" class="btn btn-sm btn-outline-danger py-0 px-1">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7" class="text-center text-muted py-3">No teachers found.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% if page_obj.has_other_pages %}
+<nav class="mt-3">
+    <ul class="pagination pagination-sm">
+        {% if page_obj.has_previous %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&search={{ search }}">Prev</a></li>
+        {% endif %}
+        <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+        {% if page_obj.has_next %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&search={{ search }}">Next</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

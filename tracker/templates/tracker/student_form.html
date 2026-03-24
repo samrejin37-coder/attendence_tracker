@@ -1,0 +1,37 @@
+{% extends 'tracker/base.html' %}
+{% block title %}{{ action }} Student{% endblock %}
+{% block page_title %}{{ action }} Student{% endblock %}
+{% block content %}
+<div class="card" style="max-width:450px;">
+    <div class="card-header bg-white py-2 fw-semibold small">{{ action }} Student</div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label small fw-medium">Full Name *</label>
+                <input type="text" name="name" class="form-control form-control-sm" value="{{ student.name|default:'' }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label small fw-medium">Roll Number *</label>
+                <input type="text" name="roll_number" class="form-control form-control-sm" value="{{ student.roll_number|default:'' }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label small fw-medium">Class *</label>
+                <input type="text" name="student_class" class="form-control form-control-sm" placeholder="e.g. 10A, Grade 5" value="{{ student.student_class|default:'' }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label small fw-medium">Email</label>
+                <input type="email" name="email" class="form-control form-control-sm" value="{{ student.email|default:'' }}">
+            </div>
+            <div class="mb-3">
+                <label class="form-label small fw-medium">Phone</label>
+                <input type="text" name="phone" class="form-control form-control-sm" value="{{ student.phone|default:'' }}">
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                <a href="{% url 'student_list' %}" class="btn btn-sm btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
